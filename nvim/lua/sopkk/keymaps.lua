@@ -75,6 +75,12 @@ local mappings = {
   end},
   {'n', '<leader>re', ':read !'},
   {'n', '<leader>bc', '<cmd>.!bc<CR>'},
+  {'x', '<leader>bc', function()
+    vim.cmd('normal! "zy')
+    local result = vim.fn.system('bc', vim.fn.getreg('z') .. '\n'):gsub('\n$', '')
+    vim.fn.setreg('z', result)
+    vim.cmd('normal! gv"zp')
+  end},
 
   -- Folding
   {'n', '[z', 'zfa{'},
