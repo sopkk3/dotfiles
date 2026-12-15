@@ -92,7 +92,7 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, { group = group, command = '%s/\\
 vim.api.nvim_create_autocmd({ 'TextYankPost' }, {
   group = group,
   callback = function()
-    vim.highlight.on_yank { higroup = 'Visual', timeout = 300 }
+    vim.hl.hl_op { higroup = 'Visual', timeout = 300 }
   end,
 })
 

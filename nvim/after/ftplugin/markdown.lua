@@ -58,7 +58,7 @@ local function preview_markdown_split()
     local buf = vim.api.nvim_create_buf(false, true)
     vim.bo[buf].bufhidden = "wipe"
     vim.api.nvim_win_set_buf(preview_win, buf)
-    vim.keymap.set("n", "q", vim.cmd.tabclose, { buffer = buf })
+    vim.keymap.set("n", "q", vim.cmd.tabclose, { buf = buf })
     local width = vim.api.nvim_win_get_width(preview_win) - 2
     vim.api.nvim_win_call(preview_win, function()
       vim.fn.jobstart({ "leaf", "--inline", "ansi:" .. width, file }, {
@@ -74,7 +74,7 @@ local function preview_markdown_split()
   end
 
   local group = vim.api.nvim_create_augroup("MarkdownPreviewSplit" .. src_win, { clear = true })
-  vim.api.nvim_create_autocmd("BufWritePost", { group = group, buffer = src_buf, callback = render })
+  vim.api.nvim_create_autocmd("BufWritePost", { group = group, buf = src_buf, callback = render })
   vim.api.nvim_create_autocmd("WinScrolled", {
     group = group,
     pattern = tostring(src_win),

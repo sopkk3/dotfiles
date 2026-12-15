@@ -84,7 +84,16 @@ return {
       vim.lsp.config(server, config)
       vim.lsp.enable(server)
 
-      vim.diagnostic.config({ virtual_text = true, underline = false, float = { border = 'rounded' } })
+      vim.diagnostic.config({
+        virtual_text = true,
+        underline = false,
+        float = { border = 'rounded' },
+        jump = {
+          on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+          end,
+        },
+      })
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('UserLspConfig', {}),
         callback = function(ev)
@@ -94,7 +103,7 @@ return {
           end
 
           local fzf = require('fzf-lua')
-          local bufopts = { noremap = true, silent = true, buffer = ev.buf }
+          local bufopts = { noremap = true, silent = true, buf = ev.buf }
 
           -- :h vim.lsp
           vim.keymap.set('n', 'K', function() vim.lsp.buf.hover({ border = 'rounded' }) end, bufopts)
@@ -107,8 +116,8 @@ return {
           end, bufopts)
           vim.keymap.set('n', '<leader>cg', fzf.lsp_document_diagnostics, bufopts)
           vim.keymap.set('n', '<leader>cG', fzf.lsp_workspace_diagnostics, bufopts)
-          vim.keymap.set('n', '[g', function() vim.diagnostic.jump({ count = -1, float = true }) end, bufopts)
-          vim.keymap.set('n', ']g', function() vim.diagnostic.jump({ count = 1, float = true }) end, bufopts)
+          vim.keymap.set('n', '[g', function() vim.diagnostic.jump({ count = -1 }) end, bufopts)
+          vim.keymap.set('n', ']g', function() vim.diagnostic.jump({ count = 1 }) end, bufopts)
           vim.keymap.set('i', '<C-s>', function() vim.lsp.buf.signature_help({ border = 'rounded' }) end, bufopts)
         end,
       })

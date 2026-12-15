@@ -1,4 +1,4 @@
-local opts = { buffer = true, noremap = true, silent = true }
+local opts = { buf = 0, noremap = true, silent = true }
 
 if vim.fs.find({'pom.xml'}, { upward = true })[1] then
   vim.keymap.set('n', '<F2>', '<cmd>Run mvn clean install<CR>', opts)
@@ -13,7 +13,7 @@ local home = os.getenv "HOME"
 -- https://github.com/eclipse-jdtls/eclipse.jdt.ls#installation
 -- https://projectlombok.org/download
 local config_file
-if vim.loop.os_uname().sysname == 'Linux' then
+if vim.uv.os_uname().sysname == 'Linux' then
   config_file = 'config_linux'
 else
   config_file = 'config_mac'

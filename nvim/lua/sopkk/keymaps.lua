@@ -88,7 +88,7 @@ local mappings = {
 
   -- Buffers, tabs and qfix list
   {'n', ']b', '<cmd>bnext<CR>'},
-  {'n', '[b', '<cmd>bnext<CR>'},
+  {'n', '[b', '<cmd>bprevious<CR>'},
   {'n', '<leader>bd', '<cmd>bd<CR>'},
   {'n', '<leader>DD', '<cmd>call delete(expand("%")) | bdelete!<CR>'},
   {'n', '<Left>', 'gT'},

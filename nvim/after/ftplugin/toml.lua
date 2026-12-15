@@ -9,6 +9,6 @@ vim.opt_local.foldlevel = 0
 apply_folds()
 
 vim.api.nvim_create_autocmd('BufWinEnter', {
-  buffer = 0,
+  buf = 0,
   callback = apply_folds,
 })

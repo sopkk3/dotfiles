@@ -112,7 +112,7 @@ function M.run_async(args)
       local target_h = math.max(math.floor(vim.o.lines * 0.2), math.min(line_count, max_h))
 
       if M.compile_window and vim.api.nvim_win_is_valid(M.compile_window) then
-        vim.api.nvim_win_set_height(M.compile_window, target_h)
+        vim.api.nvim_win_resize(M.compile_window, -1, target_h)
         vim.api.nvim_win_set_cursor(M.compile_window, {line_count, 0})
       end
     end)
@@ -136,7 +136,7 @@ function M.run_async(args)
   }, on_exit)
 
   vim.api.nvim_create_autocmd("BufWipeout", {
-    buffer = compile_buffer,
+    buf = compile_buffer,
     once = true,
     callback = function()
       M.compile_window = nil

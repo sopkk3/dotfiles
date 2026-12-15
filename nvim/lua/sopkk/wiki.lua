@@ -167,7 +167,7 @@ function M.toc_generate()
 end
 
 function M.setup_buffer()
-  local opts = { buffer = true, silent = true }
+  local opts = { buf = 0, silent = true }
   vim.keymap.set('n', '<CR>', M.follow_link, opts)
   vim.keymap.set('n', '<BS>', M.return_link, opts)
   vim.keymap.set('n', '<Tab>', M.next_link, opts)
